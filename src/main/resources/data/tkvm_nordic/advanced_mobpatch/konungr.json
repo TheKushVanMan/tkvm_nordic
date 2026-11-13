@@ -8,13 +8,13 @@
     "impact": 1.0,
     "armor_negation": 0.0,
     "max_strikes": 3,
-    "chasing_speed": 0.8,
-    "scale": 1.5,
-    "max_stamina": 50,
+    "chasing_speed": 1.5,
+    "scale": 1.2,
+    "max_stamina": 100,
     "stamina_regan_multiply": 0.5,
-    "stamina_regan_delay": 120,
-    "has_stun_reduction": false,
-    "max_stun_shield": 0,
+    "stamina_regan_delay": 0,
+    "has_stun_reduction": true,
+    "max_stun_shield": 100,
     "stun_shield_regan_multiply": 0,
     "stun_shield_regan_delay": 200,
     "stamina_lose_multiply": 2.0
@@ -27,8 +27,14 @@
   },
   "humanoid_weapon_motions": [
     {
-      "weapon_categories": ["axe", "hoe", "pickaxe", "shovel", "sword"],
-      "style":"common",
+      "weapon_categories": [
+        "axe",
+        "hoe",
+        "pickaxe",
+        "shovel",
+        "sword"
+      ],
+      "style": "common",
       "livingmotions": {
         "chase": "epicfight:biped/living/run_longsword",
         "walk": "epicfight:biped/living/walk_longsword",
@@ -36,8 +42,14 @@
       }
     },
     {
-      "weapon_categories": ["longsword", "s_longsword", "s_greatsword", "spear", "s_spear"],
-      "style":"common",
+      "weapon_categories": [
+        "longsword",
+        "s_longsword",
+        "s_greatsword",
+        "spear",
+        "s_spear"
+      ],
+      "style": "common",
       "livingmotions": {
         "chase": "epicfight:biped/living/run_greatsword",
         "walk": "epicfight:biped/living/walk_greatsword",
@@ -47,11 +59,16 @@
   ],
   "custom_guard_motion": [
     {
-      "weapon_categories": ["longsword","tachi","sword", "s_longsword"],
-      "style":"common",
+      "weapon_categories": [
+        "longsword",
+        "tachi",
+        "sword",
+        "s_longsword"
+      ],
+      "style": "common",
       "guard": "indestructible:guard/guard_longsword",
       "stamina_cost_multiply": 1,
-      "can_block_projectile" : true
+      "can_block_projectile": true
     }
   ],
   "stun_animations": {
@@ -63,168 +80,1236 @@
   },
   "combat_behavior": [
     {
-      "weapon_categories": ["sword", "axe", "spear"],
+      "weapon_categories": [
+        "sword",
+        "longsword",
+        "axe",
+        "s_spear"
+      ],
       "style": "common",
       "behavior_series": [
         {
-          "weight": 5.0,
+          "weight": 5,
           "canBeInterrupted": false,
           "looping": false,
           "cooldown": 60,
           "behaviors": [
             {
               "conditions": [
-                {"predicate":"within_distance", "min": 0.0, "max": 10.0}, {"predicate": "epicfight:health", "health":0.9, "comparator": "greater_ratio"}
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                }
               ],
-              "wander": 20,
-              "inaction_time": 20,
-              "x_axis": 1.0,
-              "z_axis": -1.0
+              "animation": "epicfightx:biped/skill/the_guillotine",
+              "play_speed": 1.0,
+              "stamina": 5,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t3 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
             }
           ]
         },
         {
-          "weight": 5.0,
+          "weight": 5,
           "canBeInterrupted": false,
           "looping": false,
           "cooldown": 60,
           "behaviors": [
             {
               "conditions": [
-                {"predicate":"within_distance", "min": 0.0, "max": 10.0}, {"predicate": "epicfight:health", "health":0.9, "comparator": "greater_ratio"}
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                }
               ],
-              "wander": 20,
-              "inaction_time": 20,
-              "x_axis": 1,
-              "z_axis": -1.0
+              "animation": "cdmoveset:biped/new/dual_greatsword/skill/lion_clow",
+              "play_speed": 1.0,
+              "stamina": 1,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 1.5,
+                  "command": "playsound tkvm_nordic:viking_grunt_t3 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
             }
           ]
         },
         {
-          "weight": 5.0,
-          "canBeInterrupted": false,
-          "looping": false,
-          "cooldown": 80,
-          "behaviors": [
-            {
-              "conditions": [
-                {"predicate":"within_distance", "min": 0.0, "max": 10.0}, {"predicate": "epicfight:health", "health":0.9, "comparator": "greater_ratio"}
-              ],
-              "wander": 40,
-              "inaction_time": 20,
-              "x_axis": -1.0,
-              "z_axis": -1.0
-            }
-          ]
-        },
-        {
-          "weight": 5.0,
-          "canBeInterrupted": false,
-          "looping": false,
-          "cooldown": 80,
-          "behaviors": [
-            {
-              "conditions": [
-                {"predicate":"within_distance", "min": 0.0, "max": 10.0}, {"predicate": "epicfight:health", "health":0.9, "comparator": "greater_ratio"}
-              ],
-              "wander": 40,
-              "inaction_time": 20,
-              "x_axis": 1.0,
-              "z_axis": -1.0
-            }
-          ]
-        },
-        {
-          "weight": 10.0,
+          "weight": 1.5,
           "canBeInterrupted": false,
           "looping": false,
           "cooldown": 60,
           "behaviors": [
             {
               "conditions": [
-                {"predicate":"within_distance", "min": 0.0, "max": 10.0}
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                }
               ],
-              "wander": 15,
-              "inaction_time": 10,
-              "x_axis": 0.0,
-              "z_axis": -1.0
+              "animation": "epicfightx:biped/combat/sword_dual_auto1",
+              "play_speed": 1.0,
+              "stamina": 1,
+              "convert_time": 0.5,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                },
+                {
+                  "time": 0.2,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
             },
             {
               "conditions": [
-                {"predicate":"within_distance", "min": 0.0, "max": 10.0}
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                }
               ],
-              "wander": 15,
-              "inaction_time": 10,
-              "x_axis": -1.0,
-              "z_axis": 0.0
+              "animation": "epicfightx:biped/combat/sword_dual_auto2",
+              "play_speed": 1.0,
+              "stamina": 1,
+              "convert_time": 0.5,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                },
+                {
+                  "time": 0.2,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
             }
           ]
         },
         {
-          "weight": 10.0,
+          "weight": 4.0,
           "canBeInterrupted": false,
           "looping": false,
-          "cooldown": 60,
+          "cooldown": 40,
           "behaviors": [
             {
               "conditions": [
-                {"predicate":"within_distance", "min": 0.0, "max": 10.0}, {"predicate": "epicfight:health", "health":0.9, "comparator": "greater_ratio"}
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.5
+                }
               ],
-              "wander": 20,
-              "inaction_time": 20,
-              "x_axis": 0.0,
-              "z_axis": 1.0
+              "animation": "efdualwield_expansion:biped/combat/axe_dual_auto_1",
+              "play_speed": 1.0,
+              "stamina": 3,
+              "convert_time": 0.2,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
             },
             {
               "conditions": [
-                {"predicate":"within_distance", "min": 0.0, "max": 10.0}, {"predicate": "epicfight:health", "health":0.9, "comparator": "greater_ratio"}
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 4.0
+                }
               ],
-              "wander": 20,
-              "inaction_time": 20,
-              "x_axis": 1.0,
-              "z_axis": 0.0
+              "animation": "efdualwield_expansion:biped/combat/axe_dual_auto_2",
+              "play_speed": 1.0,
+              "stamina": 3,
+              "convert_time": 0.2,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 4.0
+                }
+              ],
+              "animation": "efdualwield_expansion:biped/combat/axe_dual_auto_3",
+              "play_speed": 1.0,
+              "stamina": 3,
+              "convert_time": 0.2,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t2 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
             }
           ]
         },
         {
-          "weight": 5.0,
+          "weight": 2.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 20,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.5
+                }
+              ],
+              "animation": "efdualwield_expansion:biped/combat/axe_dual_auto_1",
+              "play_speed": 1.0,
+              "stamina": 3,
+              "convert_time": 0.2,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
+            }
+          ]
+        },
+        {
+          "weight": 2.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 20,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.5
+                }
+              ],
+              "animation": "efdualwield_expansion:biped/combat/axe_dual_auto_2",
+              "play_speed": 1.0,
+              "stamina": 3,
+              "convert_time": 0.2,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
+            }
+          ]
+        },
+        {
+          "weight": 1.5,
           "canBeInterrupted": false,
           "looping": false,
           "cooldown": 30,
           "behaviors": [
             {
               "conditions": [
-                {"predicate":"within_eye_height"}, {"predicate":"within_distance", "min": 0.0, "max": 10.0}
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.5
+                }
               ],
-              "animation": "cdmoveset:biped/new/sword/sword_onehand_auto_1",
+              "animation": "efdualwield_expansion:biped/combat/axe_dual_auto_3",
+              "play_speed": 1.0,
+              "stamina": 3,
+              "convert_time": 0.2,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t2 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
+            }
+          ]
+        },
+        {
+          "weight": 1.5,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 40,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 4.0
+                }
+              ],
+              "animation": "efdualwield_expansion:biped/combat/axe_dual_airslash",
+              "play_speed": 1.0,
               "stamina": 5,
-              "convert_time": 0.3,
+              "convert_time": 0.2,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t3 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
+            }
+          ]
+        },
+        {
+          "weight": 2.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 60,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 3.0,
+                  "max": 8.0
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/wolfdodge/forward",
+              "play_speed": 1.0,
+              "stamina": 5,
+              "convert_time": 0.0,
               "set_phase": 1,
               "damage_modifier": {
                 "damage": 1,
                 "impact": 1,
                 "armor_negation": 1
-              },
-              "command_list": [
-              ],
-              "play_speed": 1.0
+              }
             },
             {
               "conditions": [
-                {"predicate":"within_eye_height"}, {"predicate":"within_distance", "min": 0.0, "max": 10.0}
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 4.0
+                }
               ],
-              "animation": "cdmoveset:biped/new/sword/sword_onehand_auto_2",
+              "animation": "efdualwield_expansion:biped/combat/axe_dual_auto_1",
+              "play_speed": 1.0,
+              "stamina": 3,
+              "convert_time": 0.2,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
+            }
+          ]
+        },
+        {
+          "weight": 2.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 60,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 3.0,
+                  "max": 8.0
+                }
+              ],
+              "animation": "efdualwield_expansion:biped/combat/axe_dual_dash",
+              "play_speed": 1.0,
               "stamina": 5,
+              "convert_time": 0.2,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t3 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
+            }
+          ]
+        },
+        {
+          "weight": 5.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "guard": 5,
+              "counter": "cdmoveset:biped/new/dual_greatsword/combat/greatsword_dash",
+              "counter_cost": 5,
+              "counter_chance": 1.0,
+              "counter_speed": 1.2,
+              "stun_immunity_time": 0
+            }
+          ]
+        },
+        {
+          "weight": 5,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 60,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 3.0,
+                  "max": 10.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "epicfight:biped/combat/axe_dash",
+              "play_speed": 1.0,
+              "stamina": 1,
+              "convert_time": 0.5,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t3 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              }
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "guard": 5,
+              "counter": "cdmoveset:biped/new/dual_greatsword/combat/greatsword_dual_dash",
+              "counter_cost": 5,
+              "counter_chance": 1.0,
               "convert_time": 0.3,
+              "counter_speed": 0.5,
+              "stun_immunity_time": 0
+            }
+          ]
+        },
+        {
+          "weight": 0.7,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dual_greatsword/combat/greatsword_dual_auto_1",
+              "play_speed": 1.0,
+              "stamina": 1,
+              "convert_time": 0.5,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                },
+                {
+                  "time": 0.3,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dual_greatsword/combat/greatsword_dual_auto_3",
+              "play_speed": 1.0,
+              "stamina": 1,
+              "convert_time": 0.5,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                },
+                {
+                  "time": 0.3,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dual_greatsword/combat/greatsword_dual_auto_4",
+              "play_speed": 1.0,
+              "stamina": 1,
+              "convert_time": 0.5,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t2 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dual_greatsword/combat/greatsword_dual_airslash",
+              "play_speed": 1.0,
+              "stamina": 1,
+              "convert_time": 0.5,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t3 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            }
+          ]
+        },
+        {
+          "weight": 1.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 2.0,
+                  "max": 8.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/wolfdodge/forward",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.0,
               "set_phase": 1,
               "damage_modifier": {
                 "damage": 1,
                 "impact": 1,
                 "armor_negation": 1
               },
-              "command_list": [
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
               ],
-              "play_speed": 1.0
+              "animation": "cdmoveset:biped/new/dual_greatsword/combat/greatsword_dual_airslash",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.3,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/wolfdodge/left",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/wolfdodge/forward",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dual_greatsword/combat/greatsword_dual_airslash",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.3,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t2 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/wolfdodge/right",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/wolfdodge/forward",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 8.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dual_greatsword/combat/greatsword_dual_airslash",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.3,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t3 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            }
+          ]
+        },
+        {
+          "weight": 0.5,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/wolfdodge/left",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/spear/spear_onehand_auto",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            }
+          ]
+        },
+        {
+          "weight": 0.5,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                }
+              ],
+              "animation": "cdmoveset:biped/new/dodge/wolfdodge/right",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "greater_ratio"
+                }
+              ],
+              "animation": "cdmoveset:biped/new/spear/spear_onehand_auto",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t1 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            }
+          ]
+        },
+        {
+          "weight": 0.5,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 5.0
+                }
+              ],
+                "animation": "cdmoveset:biped/new/dodge/wolfdodge/backward",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            }
+          ]
+        },
+        {
+          "weight": 0.5,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 10.0
+                }
+              ],
+              "wander": 20,
+              "inaction_time": 20,
+              "x_axis": 0,
+              "z_axis": -2.0
+            }
+          ]
+        },
+        {
+          "weight": 1.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 10.0
+                }
+              ],
+              "animation": "wom:biped/combat/torment_airslam",
+              "play_speed": 1.5,
+              "stamina": 10,
+              "convert_time": 0.0,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t3 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            }
+          ]
+        },
+        {
+          "weight": 1.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 10.0
+                }
+              ],
+              "animation": "wom:biped/combat/torment_charged_attack_1",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.3,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t3 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
+            },
+            {
+              "conditions": [
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 3.0
+                },
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                }
+              ],
+              "guard": 5,
+              "counter": "cdmoveset:biped/new/dual_greatsword/combat/greatsword_dual_auto_4",
+              "counter_cost": 5,
+              "counter_chance": 1.0,
+              "convert_time": 0.3,
+              "counter_speed": 1.0,
+              "stun_immunity_time": 0
+            }
+          ]
+        },
+        {
+          "weight": 1.0,
+          "canBeInterrupted": false,
+          "looping": false,
+          "cooldown": 10,
+          "behaviors": [
+            {
+              "conditions": [
+                {
+                  "predicate": "epicfight:health",
+                  "health": 0.5,
+                  "comparator": "less_ratio"
+                },
+                {
+                  "predicate": "within_distance",
+                  "min": 0.0,
+                  "max": 10.0
+                }
+              ],
+              "animation": "wom:biped/combat/torment_dash",
+              "play_speed": 1.0,
+              "stamina": 10,
+              "convert_time": 0.3,
+              "set_phase": 1,
+              "command_list": [
+                {
+                  "time": 0.1,
+                  "command": "playsound tkvm_nordic:viking_grunt_t3 player @p",
+                  "execute_at_target": true
+                }
+              ],
+              "damage_modifier": {
+                "damage": 1,
+                "impact": 1,
+                "armor_negation": 1
+              },
+              "end_by_hurt_level": 3
             }
           ]
         }

@@ -5,10 +5,10 @@
   "hit_particle": "epicfight:hit_blade",
   "styles": {
     "cases": [],
-    "default": "two_hand"
+    "default": "common"
   },
   "livingmotion_modifier": {
-    "two_hand": {
+    "common": {
       "fall": "epicfight:biped/living/fall",
       "idle": "epicfight:biped/living/hold_greatsword",
       "run": "epicfight:biped/living/run_greatsword",
@@ -19,7 +19,7 @@
     }
   },
   "combos": {
-    "two_hand": [
+    "common": [
       "epicfight:biped/combat/greatsword_auto1",
       "epicfight:biped/combat/greatsword_auto2",
       "epicfight:biped/combat/greatsword_dash",
