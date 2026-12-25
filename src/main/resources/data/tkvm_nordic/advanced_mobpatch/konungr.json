@@ -13,8 +13,8 @@
     "max_stamina": 100,
     "stamina_regan_multiply": 0.5,
     "stamina_regan_delay": 0,
-    "has_stun_reduction": true,
-    "max_stun_shield": 100,
+    "has_stun_reduction": false,
+    "max_stun_shield": 0,
     "stun_shield_regan_multiply": 0,
     "stun_shield_regan_delay": 200,
     "stamina_lose_multiply": 2.0
