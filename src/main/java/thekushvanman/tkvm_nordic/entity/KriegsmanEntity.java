@@ -118,9 +118,33 @@ public class KriegsmanEntity extends Monster implements NordicFaction {
         this.targetSelector.addGoal(1, new NordicHurtByTargetGoal(this));
     }
 
+    // ---- No drops: no loot-table items, no equipment, no experience ----
+
+    @Override
+    protected boolean shouldDropLoot() {
+        return false;
+    }
+
+    @Override
+    public boolean shouldDropExperience() {
+        return false;
+    }
+
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
         return false;
+    }
+
+    // Skips the whole despawn check, including other mods forcing a despawn through Forge's event.
+    @Override
+    public boolean requiresCustomPersistence() {
+        return true;
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        NordicFaction.logDiscard(this, reason);
+        super.remove(reason);
     }
 
     // ---- Voice: shares the male Nordic villager voice set ----

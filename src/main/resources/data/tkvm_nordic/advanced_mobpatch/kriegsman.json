@@ -292,7 +292,7 @@
               },
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "playsound tkvm_nordic:nordic_male_grunt_light hostile @a ~ ~ ~",
                   "execute_at_target": false
                 }
@@ -321,7 +321,7 @@
               },
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "playsound tkvm_nordic:nordic_male_grunt_heavy hostile @a ~ ~ ~",
                   "execute_at_target": false
                 }
@@ -548,7 +548,7 @@
               },
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "playsound tkvm_nordic:nordic_male_grunt_light hostile @a ~ ~ ~",
                   "execute_at_target": false
                 }
@@ -577,7 +577,7 @@
               },
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "playsound tkvm_nordic:nordic_male_grunt_heavy hostile @a ~ ~ ~",
                   "execute_at_target": false
                 }
@@ -615,7 +615,7 @@
               "stamina": 3,
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "playsound tkvm_nordic:nordic_male_grunt_light hostile @a ~ ~ ~",
                   "execute_at_target": false
                 }
@@ -633,7 +633,7 @@
               "stamina": 3,
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "playsound tkvm_nordic:nordic_male_grunt_heavy hostile @a ~ ~ ~",
                   "execute_at_target": false
                 }

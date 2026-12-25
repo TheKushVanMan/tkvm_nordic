@@ -298,12 +298,12 @@
               },
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute if entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_female_grunt_light neutral @a ~ ~ ~",
                   "execute_at_target": false
                 },
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute unless entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_male_grunt_light neutral @a ~ ~ ~",
                   "execute_at_target": false
                 }
@@ -332,12 +332,12 @@
               },
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute if entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_female_grunt_heavy neutral @a ~ ~ ~",
                   "execute_at_target": false
                 },
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute unless entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_male_grunt_heavy neutral @a ~ ~ ~",
                   "execute_at_target": false
                 }
@@ -564,12 +564,12 @@
               },
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute if entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_female_grunt_light neutral @a ~ ~ ~",
                   "execute_at_target": false
                 },
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute unless entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_male_grunt_light neutral @a ~ ~ ~",
                   "execute_at_target": false
                 }
@@ -598,12 +598,12 @@
               },
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute if entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_female_grunt_heavy neutral @a ~ ~ ~",
                   "execute_at_target": false
                 },
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute unless entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_male_grunt_heavy neutral @a ~ ~ ~",
                   "execute_at_target": false
                 }
@@ -641,12 +641,12 @@
               "stamina": 3,
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute if entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_female_grunt_light neutral @a ~ ~ ~",
                   "execute_at_target": false
                 },
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute unless entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_male_grunt_light neutral @a ~ ~ ~",
                   "execute_at_target": false
                 }
@@ -664,12 +664,12 @@
               "stamina": 3,
               "command_list": [
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute if entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_female_grunt_heavy neutral @a ~ ~ ~",
                   "execute_at_target": false
                 },
                 {
-                  "time": 0.0,
+                  "time": 0.1,
                   "command": "execute unless entity @s[nbt={Female:1b}] run playsound tkvm_nordic:nordic_male_grunt_heavy neutral @a ~ ~ ~",
                   "execute_at_target": false
                 }
